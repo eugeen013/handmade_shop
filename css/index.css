@@ -33,13 +33,18 @@ body {
 
 .menu img {
     width: 70px;
-    
+}
+
+.menu .links {
+    width: 400px;
+    justify-content: space-between;
 }
 .menu .links a {
     padding: 10px;
 }
 
 .menu .mode {
+    width: 400px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -100,7 +105,7 @@ h2 {
     background: chocolate;
     color: antiquewhite;
     padding: 10px 25px;
-    margin: 0 10px 10px 10px;
+    margin: 0 20px 10px 20px;
     border-radius: 100px;
     cursor: pointer;
 }
@@ -110,6 +115,7 @@ h2 {
 }
 
 .tovar .card {
+    position: relative;
     width: 280px;
     border-radius: 20px;
     border: 1px solid grey;
@@ -132,14 +138,37 @@ h2 {
 }
 
 .tovar .card p {
-    font-size: 14px;
-    padding: 0 10px;
+    font-size: 16px;
+    padding: 10px 10px;
 }
+
+
+.tovar .tovars .card .card__button {
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 100;    
+    transition: all 0.5s ease;
+}
+
+.tovar .tovars .card:hover {
+    background-color: rgba(0,0,0,0.1); /* легкий эффект при наведении */
+    box-shadow: 0px 10px 15px #00000088;
+    transform: scale(1.03);
+    transition: all 0.5s ease;
+}
+
 
 .tovar .card .price {
     font-weight: bold;
+    font-size: 18px;
     text-align: right;
-    padding-bottom: 10px;
+    margin: 5px;
 }
 
 .tovar .tovars {
@@ -149,7 +178,7 @@ h2 {
 }
 
 .tovar .card .description {
-    height: 100px;
+    height: 140px;
     display: flex;
 
 }
@@ -162,7 +191,7 @@ h2 {
 .about .carusel div {
     display: flex;
     justify-content: center;
-    animation: slider 10s infinite linear;
+    animation: slider 20s infinite linear;
 }
 
 .about .carusel div img {
@@ -216,6 +245,10 @@ h2 {
     100% {
         transform: translateX(-100%);
     }
+}
+
+.map {
+    margin: 20px 0 20px 0;
 }
 
 .feedback {
@@ -277,13 +310,171 @@ h2 {
 .footer {
     font-size: 20px;
     display: flex;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
-
+.footer .project {
+    width: 400px;
+    text-align: left;
+}
 .footer img {
     width: 70px;    
+}
+
+.footer .developer {
+    width: 400px;
+    text-align: right;
+}
+
+/* Стили модального окна */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.5s ease;
+}
+
+.modal__content {
+    background-color: antiquewhite;
+    margin: 2% auto;
+    padding: 0;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideIn 0.5s ease;
+}
+
+.modal__close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    z-index: 10;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.5s ease;
+}
+
+.modal__close:hover {
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.modal__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px;
+}
+
+.modal__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal__main-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.modal__info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal__title {
+    margin: 0;
+    color: #333;
+    font-size: 1.5em;
+}
+
+.modal__price {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: red;
+    margin: 0;
+}
+
+.modal__details h3,
+.modal__details h4 {
+    margin: 15px 0 10px 0;
+    color: #333;
+}
+
+.modal__features {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.modal__features li {
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.modal__specs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.spec-label {
+    font-weight: 500;
+    color: #666;
+}
+
+.spec-value {
+    color: #333;
+    text-align: right;
+}
+
+.modal__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
